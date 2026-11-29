@@ -1,0 +1,46 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+struct Job {
+    char id;
+    int deadline, profit;
+}
+;
+bool cmp(Job a, Job b) {
+    return a.profit>b.profit;
+}
+void run(vector<Job> jobs) {
+    sort(jobs.begin(), jobs.end(), cmp);
+    int md=0;
+    for(size_t i=0;i<jobs.size();i++)if(jobs[i].deadline>md)md=jobs[i].deadline;
+    vector<char>slots(md+1, '-');
+    int total=0;
+    for(size_t i=0;i<jobs.size();i++)for(int s=jobs[i].deadline;s>=1;s--)if(slots[s]=='-') {
+        slots[s]=jobs[i].id;
+        total+=jobs[i].profit;
+        break;
+    }
+    cout<<"Scheduled jobs by time slot:\n";
+    for(int s=1;s<=md;s++)cout<<"Slot "<<s<<": "<<slots[s]<<endl;
+    cout<<"Job sequence: ";
+    for(int s=1;s<=md;s++)if(slots[s]!='-')cout<<slots[s]<<" ";
+    cout<<"\nTotal profit = "<<total<<"\nTime complexity: O(n log n + nD), where D is maximum deadline\n";
+}
+int main() {
+    int n;
+    cout<<"Enter number of jobs: ";
+    cin>>n;
+    if(n<=0)return 0;
+    vector<Job>j(n);
+    for(int i=0;i<n;i++) {
+        cout<<"Enter job ID (single character), deadline and profit: ";
+        cin>>j[i].id>>j[i].deadline>>j[i].profit;
+        if(j[i].deadline<1) {
+            cout<<"Deadline must be positive\n";
+            return 0;
+        }
+    }
+    run(j);
+    return 0;
+}

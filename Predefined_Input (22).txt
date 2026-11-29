@@ -1,0 +1,73 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int A[2][2] = {{1, 2}, {3, 4}};
+    int B[2][2] = {{5, 6}, {7, 8}};
+    int M1, M2, M3, M4, M5, M6, M7;
+    int C[2][2];
+
+    cout << "STRASSEN'S 2x2 MATRIX MULTIPLICATION" << endl;
+
+    cout << "\nMatrix A:" << endl;
+    cout << "1 2" << endl;
+    cout << "3 4" << endl;
+
+    cout << "\nMatrix B:" << endl;
+    cout << "5 6" << endl;
+    cout << "7 8" << endl;
+
+    // Part (A): Calculate seven Strassen products
+    cout << "\nPART (A): SEVEN STRASSEN PRODUCTS" << endl;
+
+    M1 = (A[0][0] + A[1][1]) * (B[0][0] + B[1][1]);
+    M2 = (A[1][0] + A[1][1]) * B[0][0];
+    M3 = A[0][0] * (B[0][1] - B[1][1]);
+    M4 = A[1][1] * (B[1][0] - B[0][0]);
+    M5 = (A[0][0] + A[0][1]) * B[1][1];
+    M6 = (A[1][0] - A[0][0]) * (B[0][0] + B[0][1]);
+    M7 = (A[0][1] - A[1][1]) * (B[1][0] + B[1][1]);
+
+    cout << "M1 = (1 + 4)(5 + 8) = " << M1 << endl;
+    cout << "M2 = (3 + 4)(5) = " << M2 << endl;
+    cout << "M3 = (1)(6 - 8) = " << M3 << endl;
+    cout << "M4 = (4)(7 - 5) = " << M4 << endl;
+    cout << "M5 = (1 + 2)(8) = " << M5 << endl;
+    cout << "M6 = (3 - 1)(5 + 6) = " << M6 << endl;
+    cout << "M7 = (2 - 4)(7 + 8) = " << M7 << endl;
+
+    // Assemble the result matrix
+    C[0][0] = M1 + M4 - M5 + M7;
+    C[0][1] = M3 + M5;
+    C[1][0] = M2 + M4;
+    C[1][1] = M1 - M2 + M3 + M6;
+
+    cout << "\nC11 = M1 + M4 - M5 + M7 = " << C[0][0] << endl;
+    cout << "C12 = M3 + M5 = " << C[0][1] << endl;
+    cout << "C21 = M2 + M4 = " << C[1][0] << endl;
+    cout << "C22 = M1 - M2 + M3 + M6 = " << C[1][1] << endl;
+
+    cout << "\nResult Matrix C:" << endl;
+    cout << C[0][0] << " " << C[0][1] << endl;
+    cout << C[1][0] << " " << C[1][1] << endl;
+
+    // Part (B): Compare multiplications
+    cout << "\nPART (B): NUMBER OF MULTIPLICATIONS" << endl;
+
+    cout << "Strassen's Algorithm = 7 multiplications" << endl;
+    cout << "Standard Matrix Multiplication = 8 multiplications" << endl;
+    cout << "Multiplications saved = 1" << endl;
+
+    // Part (C): Recurrence and complexity
+    cout << "\nPART (C): RECURRENCE AND COMPLEXITY" << endl;
+
+    cout << "\nRecurrence:" << endl;
+    cout << "T(n) = 7T(n/2) + O(n^2)" << endl;
+
+    cout << "\nTime Complexity:" << endl;
+    cout << "O(n^log2(7))" << endl;
+    cout << "Approximately O(n^2.81)" << endl;
+
+    return 0;
+}

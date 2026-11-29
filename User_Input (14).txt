@@ -1,0 +1,66 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+long comparisons = 0;
+void printArray(const vector<int>& a, int l, int r) {
+    cout << "[";
+    for(int i=l;i<=r;i++) {
+        cout<<a[i];
+        if(i<r) cout<<", ";
+    }
+    cout<<"]";
+}
+void mergeParts(vector<int>& a, int l, int m, int r) {
+    vector<int>L(a.begin()+l, a.begin()+m+1), R(a.begin()+m+1, a.begin()+r+1);
+    int i=0, j=0, k=l;
+    long c=0;
+    while(i<(int)L.size()&&j<(int)R.size()) {
+        c++;
+        comparisons++;
+        if(L[i]<=R[j])a[k++]=L[i++];
+        else a[k++]=R[j++];
+    }
+    while(i<(int)L.size())a[k++]=L[i++];
+    while(j<(int)R.size())a[k++]=R[j++];
+    cout<<"Merged ";
+    printArray(a, l, r);
+    cout<<" Comparisons = "<<c<<endl;
+}
+void mergeSort(vector<int>&a, int l, int r) {
+    if(l>=r)return;
+    int m=l+(r-l)/2;
+    cout<<"Split: ";
+    printArray(a, l, r);
+    cout<<" -> ";
+    printArray(a, l, m);
+    cout<<" | ";
+    printArray(a, m+1, r);
+    cout<<endl;
+    mergeSort(a, l, m);
+    mergeSort(a, m+1, r);
+    mergeParts(a, l, m, r);
+}
+void run(vector<int>a) {
+    cout<<"Original Array: ";
+    printArray(a, 0, (int)a.size()-1);
+    cout<<"\n\n";
+    comparisons=0;
+    mergeSort(a, 0, (int)a.size()-1);
+    cout<<"\nSorted Array: ";
+    printArray(a, 0, (int)a.size()-1);
+    cout<<"\nTotal merge comparisons = "<<comparisons<<"\nT(n) = 2T(n/2) + n\nTime: O(n log n) in best, average and worst cases\nAuxiliary space: O(n); recursion stack: O(log n)\n";
+}
+int main() {
+    int n;
+    cout<<"Enter number of elements: ";
+    cin>>n;
+    if(n<=0) {
+        cout<<"Invalid size\n";
+        return 0;
+    }
+    vector<int>a(n);
+    cout<<"Enter elements: ";
+    for(size_t __idx=0; __idx<a.size(); ++__idx)cin>>a[__idx];
+    run(a);
+    return 0;
+}

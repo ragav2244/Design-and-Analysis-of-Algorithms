@@ -1,0 +1,54 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <iomanip>
+using namespace std;
+struct Item {
+    int id, value, weight;
+    double ratio;
+}
+;
+bool cmp(Item a, Item b) {
+    return a.ratio>b.ratio;
+}
+void run(vector<Item> a, int cap) {
+    for(size_t i=0;i<a.size();i++)a[i].ratio=(double)a[i].value/a[i].weight;
+    sort(a.begin(), a.end(), cmp);
+    cout<<"Items sorted by value/weight ratio:\n"<<"Item Value Weight Ratio\n";
+    for(size_t i=0;i<a.size();i++)cout<<a[i].id<<" "<<a[i].value<<" "<<a[i].weight<<" "<<fixed<<setprecision(2)<<a[i].ratio<<endl;
+    double total=0;
+    int remaining=cap;
+    for(size_t i=0;i<a.size()&&remaining>0;i++) {
+        if(a[i].weight<=remaining) {
+            remaining-=a[i].weight;
+            total+=a[i].value;
+            cout<<"Take 100% of Item "<<a[i].id<<endl;
+        } else {
+            double f=(double)remaining/a[i].weight;
+            total+=a[i].value*f;
+            cout<<"Take "<<f*100<<"% of Item "<<a[i].id<<endl;
+            remaining=0;
+        }
+    }
+    cout<<"Maximum value = "<<fixed<<setprecision(2)<<total<<"\nTime complexity: O(n log n)\n";
+}
+int main() {
+    int n, cap;
+    cout<<"Enter number of items: ";
+    cin>>n;
+    if(n<=0)return 0;
+    vector<Item>a(n);
+    for(int i=0;i<n;i++) {
+        a[i].id=i+1;
+        cout<<"Enter value and weight for item "<<i+1<<": ";
+        cin>>a[i].value>>a[i].weight;
+        if(a[i].weight<=0) {
+            cout<<"Weight must be positive\n";
+            return 0;
+        }
+    }
+    cout<<"Enter knapsack capacity: ";
+    cin>>cap;
+    run(a, cap);
+    return 0;
+}

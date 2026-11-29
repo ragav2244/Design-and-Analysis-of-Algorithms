@@ -1,0 +1,115 @@
+#include <iostream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+int main()
+{
+    int n, capacity;
+
+    cout << "Enter number of items: ";
+    cin >> n;
+
+    int weight[100], profit[100];
+
+    cout << "Enter weight and profit of each item:\n";
+    for (int i = 0; i < n; i++)
+    {
+        cout << "Item " << i + 1 << " weight: ";
+        cin >> weight[i];
+
+        cout << "Item " << i + 1 << " profit: ";
+        cin >> profit[i];
+    }
+
+    cout << "Enter knapsack capacity: ";
+    cin >> capacity;
+
+    // DP[i][w] stores maximum profit using first i items with capacity w
+    int DP[101][101];
+
+    // Initialize first row and first column with 0
+    for (int i = 0; i <= n; i++)
+    {
+        for (int w = 0; w <= capacity; w++)
+        {
+            if (i == 0 || w == 0)
+                DP[i][w] = 0;
+        }
+    }
+
+    // Fill the DP table using take and don't-take choices
+    for (int i = 1; i <= n; i++)
+    {
+        for (int w = 1; w <= capacity; w++)
+        {
+            if (weight[i - 1] > w)
+            {
+                DP[i][w] = DP[i - 1][w];
+            }
+            else
+            {
+                int dontTake = DP[i - 1][w];
+                int take = profit[i - 1] +
+                           DP[i - 1][w - weight[i - 1]];
+
+                DP[i][w] = max(dontTake, take);
+            }
+        }
+    }
+
+    // Display the DP table
+    cout << "\n\nDP Table:\n\n";
+
+    cout << setw(6) << "Item";
+    for (int w = 0; w <= capacity; w++)
+        cout << setw(5) << w;
+    cout << endl;
+
+    cout << "---------------------------------------------\n";
+
+    for (int i = 0; i <= n; i++)
+    {
+        cout << setw(6) << i;
+
+        for (int w = 0; w <= capacity; w++)
+            cout << setw(5) << DP[i][w];
+
+        cout << endl;
+    }
+
+    // DP[n][capacity] gives the maximum profit
+    int maxProfit = DP[n][capacity];
+
+    cout << "\nMaximum Profit = " << maxProfit << endl;
+
+    // Backtracking to find the selected items
+    int w = capacity;
+    int totalWeight = 0;
+    int selected[100];
+    int count = 0;
+
+    for (int i = n; i > 0; i--)
+    {
+        // If values differ, item i was selected
+        if (DP[i][w] != DP[i - 1][w])
+        {
+            selected[count] = i;
+            count++;
+
+            totalWeight += weight[i - 1];
+            w -= weight[i - 1];
+        }
+    }
+
+    cout << "\nSelected Items: ";
+
+    // Display selected items in original order
+    for (int i = count - 1; i >= 0; i--)
+        cout << selected[i] << " ";
+
+    cout << "\nTotal Weight = " << totalWeight << " kg";
+    cout << "\nTotal Profit = " << maxProfit << endl;
+
+    return 0;
+}

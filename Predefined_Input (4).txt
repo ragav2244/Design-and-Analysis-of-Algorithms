@@ -1,0 +1,66 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+long rc=0, oc=0;
+int part(vector<int>&a, int l, int h, long&c) {
+    int pivot=a[h], i=l-1;
+    for(int j=l;j<h;j++) {
+        c++;
+        if(a[j]<=pivot) {
+            i++;
+            swap(a[i], a[j]);
+        }
+    }
+    swap(a[i+1], a[h]);
+    return i+1;
+}
+void randomSort(vector<int>&a, int l, int h) {
+    if(l<h) {
+        int q=l+rand()%(h-l+1);
+        swap(a[q], a[h]);
+        int p=part(a, l, h, rc);
+        randomSort(a, l, p-1);
+        randomSort(a, p+1, h);
+    }
+}
+void ordinarySort(vector<int>&a, int l, int h) {
+    if(l<h) {
+        int p=part(a, l, h, oc);
+        ordinarySort(a, l, p-1);
+        ordinarySort(a, p+1, h);
+    }
+}
+bool isSorted(const vector<int>& v) { for(size_t i=1;i<v.size();++i) if(v[i]<v[i-1]) return false; return true; }
+void show(const vector<int>&a) {
+    for(size_t __idx=0; __idx<a.size(); ++__idx)cout<<a[__idx]<<" ";
+    cout<<endl;
+}
+void run(vector<int>a) {
+    srand((unsigned)time(0));
+    vector<int>b=a, c=a;
+    rc=oc=0;
+    randomSort(b, 0, (int)b.size()-1);
+    ordinarySort(c, 0, (int)c.size()-1);
+    cout<<"Original: ";
+    show(a);
+    cout<<"Randomized Quick Sort: ";
+    show(b);
+    cout<<"Comparisons: "<<rc<<"\nOrdinary Quick Sort: ";
+    show(c);
+    cout<<"Comparisons: "<<oc<<"\n"<<(b==c&&isSorted(b)?"Both algorithms sorted correctly.":"Sorting verification failed.")<<"\nRandomized: expected O(n log n), worst O(n^2)\nOrdinary last-pivot: best/average O(n log n), worst O(n^2)\n";
+}
+int main() {
+    vector<int> t;
+    int a1[]={5,2,8,1,3}; t.assign(a1,a1+5);
+    cout << "Test case 1 - Unsorted\n"; run(t);
+    int a2[]={1,2,3,4,5}; t.assign(a2,a2+5);
+    cout << "\nTest case 2 - Sorted\n"; run(t);
+    int a3[]={5,4,3,2,1}; t.assign(a3,a3+5);
+    cout << "\nTest case 3 - Reverse sorted\n"; run(t);
+    int a4[]={5,2,5,1,2}; t.assign(a4,a4+5);
+    cout << "\nTest case 4 - Duplicates\n"; run(t);
+    return 0;
+}

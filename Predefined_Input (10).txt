@@ -1,0 +1,44 @@
+#include <iostream>
+#include <string>
+using namespace std;
+void rabinKarp(const string&t, const string&p) {
+    const long d=256, q=101;
+    int n=t.size(), m=p.size();
+    if(m==0) {
+        cout<<"Empty pattern matches at index 0\n";
+        return;
+    }
+    if(m>n) {
+        cout<<"Pattern not found.\n";
+        return;
+    }
+    long h=1, ph=0, th=0;
+    for(int i=0;i<m-1;i++)h=(h*d)%q;
+    for(int i=0;i<m;i++) {
+        ph=(d*ph+(unsigned char)p[i])%q;
+        th=(d*th+(unsigned char)t[i])%q;
+    }
+    bool found=false;
+    for(int i=0;i<=n-m;i++) {
+        if(ph==th) {
+            int j=0;
+            while(j<m&&t[i+j]==p[j])j++;
+            if(j==m) {
+                cout<<"Pattern found at index: "<<i<<endl;
+                found=true;
+            }
+        }
+        if(i<n-m) {
+            th=(d*(th-(unsigned char)t[i]*h)+(unsigned char)t[i+m])%q;
+            if(th<0)th+=q;
+        }
+    }
+    if(!found)cout<<"Pattern not found.\n";
+    cout<<"Rolling hash used; hash matches are verified character by character.\nAverage/expected time: O(n+m); worst case: O(n*m); auxiliary space: O(1)\n";
+}
+int main() {
+    string t="AABAACAADAABAABA", p="AABA";
+    cout<<"Text: "<<t<<"\nPattern: "<<p<<endl;
+    rabinKarp(t, p);
+    return 0;
+}

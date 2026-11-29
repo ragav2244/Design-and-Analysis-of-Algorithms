@@ -1,0 +1,54 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+void rabinKarp(string text, string pattern) {
+    int n = text.length();
+    int m = pattern.length();
+
+    if (m == 0 || m > n) {
+        cout << "Pattern not found.";
+        return;
+    }
+
+    int patternHash = 0;
+    int windowHash = 0;
+
+    // Calculate hash of pattern and first text window
+    for (int i = 0; i < m; i++) {
+        patternHash += pattern[i];
+        windowHash += text[i];
+    }
+
+    // Check all possible windows in text
+    for (int i = 0; i <= n - m; i++) {
+
+        // Compare hash values
+        if (patternHash == windowHash) {
+
+            // Verify actual characters
+            if (text.substr(i, m) == pattern) {
+                cout << "Pattern found at index " << i << endl;
+            }
+        }
+
+        // Calculate next window hash using rolling hash
+        if (i < n - m) {
+            windowHash = windowHash - text[i] + text[i + m];
+        }
+    }
+}
+
+int main() {
+    string text, pattern;
+
+    cout << "Enter the text: ";
+    getline(cin, text);
+
+    cout << "Enter the pattern: ";
+    getline(cin, pattern);
+
+    rabinKarp(text, pattern);
+
+    return 0;
+}

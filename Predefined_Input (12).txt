@@ -1,0 +1,42 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+void search(const vector<int>&a, int target, int index, int sum, vector<int>&chosen, int remaining) {
+    if(sum==target) {
+        cout<<"{ ";
+        for(size_t i=0;i<chosen.size();i++)cout<<chosen[i]<<" ";
+        cout<<"}\n";
+        return;
+    }
+    if(index==(int)a.size()||sum>target||sum+remaining<target)return;
+    chosen.push_back(a[index]);
+    search(a, target, index+1, sum+a[index], chosen, remaining-a[index]);
+    chosen.pop_back();
+    search(a, target, index+1, sum, chosen, remaining-a[index]);
+}
+void run(vector<int>a, int target) {
+    sort(a.begin(), a.end());
+    int total=0;
+    for(size_t __idx=0; __idx<a.size(); ++__idx)total+=a[__idx];
+    vector<int>chosen;
+    cout<<"Subsets with sum "<<target<<":\n";
+    if(target<0||total<target) {
+        cout<<"No subset found.\n";
+        return;
+    }
+    search(a, target, 0, 0, chosen, total);
+    cout<<"Worst-case time: O(2^n); auxiliary space: O(n)\n";
+}
+int main() {
+    vector<int> a;
+    a.push_back(5);
+    a.push_back(10);
+    a.push_back(12);
+    a.push_back(13);
+    a.push_back(15);
+    a.push_back(18);
+
+    run(a, 30);
+    return 0;
+}

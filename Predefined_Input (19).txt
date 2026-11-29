@@ -1,0 +1,143 @@
+#include <iostream>
+using namespace std;
+
+// Structure to store maximum and minimum values
+struct MaxMin
+{
+    int maximum;
+    int minimum;
+};
+
+int comparisons = 0;
+
+MaxMin makeResult(int maximum, int minimum)
+{
+    MaxMin result;
+    result.maximum = maximum;
+    result.minimum = minimum;
+    return result;
+}
+
+// Divide and Conquer function
+MaxMin findMaxMin(int arr[], int low, int high)
+{
+    cout << "Checking range [" << low << ", " << high << "]" << endl;
+
+    // Base case: one element
+    if (low == high)
+    {
+        cout << "One element: " << arr[low] << endl;
+        return makeResult(arr[low], arr[low]);
+    }
+
+    // Base case: two elements
+    if (high == low + 1)
+    {
+        comparisons++;
+
+        cout << "Compare " << arr[low] << " and " << arr[high] << endl;
+
+        if (arr[low] > arr[high])
+        {
+            return makeResult(arr[low], arr[high]);
+        }
+        else
+        {
+            return makeResult(arr[high], arr[low]);
+        }
+    }
+
+    // Divide the array into two halves
+    int mid = (low + high) / 2;
+
+    cout << "Split at index " << mid << endl;
+
+    MaxMin left = findMaxMin(arr, low, mid);
+    MaxMin right = findMaxMin(arr, mid + 1, high);
+
+    // Combine the results
+    comparisons++;
+
+    cout << "Compare maximums: "
+         << left.maximum << " and " << right.maximum << endl;
+
+    int maximum;
+
+    if (left.maximum > right.maximum)
+    {
+        maximum = left.maximum;
+    }
+    else
+    {
+        maximum = right.maximum;
+    }
+
+    comparisons++;
+
+    cout << "Compare minimums: "
+         << left.minimum << " and " << right.minimum << endl;
+
+    int minimum;
+
+    if (left.minimum < right.minimum)
+    {
+        minimum = left.minimum;
+    }
+    else
+    {
+        minimum = right.minimum;
+    }
+
+    return makeResult(maximum, minimum);
+}
+
+int main()
+{
+    // Given array
+    int arr[] = {70, 250, 50, 80, 140, 12, 14};
+    int n = 7;
+
+    cout << "MAX-MIN USING DIVIDE AND CONQUER" << endl;
+    cout << "Array: ";
+
+    for (int i = 0; i < n; i++)
+    {
+        cout << arr[i] << " ";
+    }
+
+    // Part (A): Recursion
+    cout << "\n\nPART (A): Recursion" << endl;
+
+    comparisons = 0;
+    MaxMin result = findMaxMin(arr, 0, n - 1);
+
+    cout << "\nMaximum = " << result.maximum << endl;
+    cout << "Minimum = " << result.minimum << endl;
+
+    // Part (B): Comparison count
+    cout << "\nPART (B): Comparison Count" << endl;
+
+    int divideComparisons = comparisons;
+    int scanComparisons = 2 * (n - 1);
+
+    cout << "Divide and Conquer comparisons = "
+         << divideComparisons << endl;
+    cout << "Straightforward scan comparisons = "
+         << scanComparisons << endl;
+    cout << "Comparisons saved = "
+         << scanComparisons - divideComparisons << endl;
+
+    // Part (C): Complexity
+    cout << "\nPART (C): Recurrence and Complexity" << endl;
+
+    cout << "\nRecurrence:" << endl;
+    cout << "T(n) = 2T(n/2) + 2" << endl;
+
+    cout << "\nTime Complexity:" << endl;
+    cout << "O(n)" << endl;
+
+    cout << "\nSpace Complexity:" << endl;
+    cout << "O(log n) recursive stack space" << endl;
+
+    return 0;
+}

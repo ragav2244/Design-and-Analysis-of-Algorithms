@@ -1,0 +1,63 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+long swapsCount=0, comparisonsCount=0;
+int partitionArray(vector<int>&a, int low, int high) {
+    int pivot=a[high], i=low-1;
+    for(int j=low;j<high;j++) {
+        comparisonsCount++;
+        if(a[j]<=pivot) {
+            i++;
+            if(i!=j) {
+                swap(a[i], a[j]);
+                swapsCount++;
+            }
+        }
+    }
+    if(i+1!=high) {
+        swap(a[i+1], a[high]);
+        swapsCount++;
+    }
+    int p=i+1;
+    cout<<"After partition: [ ";
+    for(int k=0;k<(int)a.size();k++) {
+        if(k==p)cout<<"["<<a[k]<<"] ";
+        else cout<<a[k]<<" ";
+    }
+    cout<<"] Pivot final position = "<<p<<endl;
+    return p;
+}
+void quickSort(vector<int>&a, int l, int h) {
+    if(l<h) {
+        int p=partitionArray(a, l, h);
+        quickSort(a, l, p-1);
+        quickSort(a, p+1, h);
+    }
+}
+void run(vector<int>a) {
+    swapsCount=comparisonsCount=0;
+    quickSort(a, 0, (int)a.size()-1);
+    cout<<"\nSorted Array: [ ";
+    for(int i=0;i<(int)a.size();i++) {
+        cout<<a[i];
+        if(i+1<(int)a.size())cout<<", ";
+    }
+    cout<<" ]\nTotal swaps = "<<swapsCount<<"\nTotal comparisons = "<<comparisonsCount<<endl;
+}
+int main() {
+    vector<int> a;
+    a.push_back(45);
+    a.push_back(12);
+    a.push_back(67);
+    a.push_back(8);
+    a.push_back(23);
+    a.push_back(91);
+    a.push_back(34);
+
+    cout<<"Predefined Array: ";
+    for(size_t __idx=0; __idx<a.size(); ++__idx)cout<<a[__idx]<<" ";
+    cout<<endl;
+    run(a);
+    return 0;
+}

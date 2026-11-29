@@ -1,0 +1,140 @@
+#include <iostream>
+using namespace std;
+
+// Iterative Binary Search
+int iterativeSearch(int arr[], int n, int key, int &comparisons)
+{
+    int low = 0;
+    int high = n - 1;
+
+    while (low <= high)
+    {
+        int mid = (low + high) / 2;
+        comparisons++;
+
+        cout << "Low = " << low
+             << ", Mid = " << mid
+             << ", High = " << high << endl;
+
+        if (arr[mid] == key)
+        {
+            return mid;
+        }
+        else if (arr[mid] < key)
+        {
+            low = mid + 1;
+        }
+        else
+        {
+            high = mid - 1;
+        }
+    }
+
+    return -1;
+}
+
+// Recursive Binary Search
+int recursiveSearch(int arr[], int low, int high, int key)
+{
+    if (low > high)
+    {
+        return -1;
+    }
+
+    int mid = (low + high) / 2;
+
+    if (arr[mid] == key)
+    {
+        return mid;
+    }
+    else if (arr[mid] < key)
+    {
+        return recursiveSearch(arr, mid + 1, high, key);
+    }
+    else
+    {
+        return recursiveSearch(arr, low, mid - 1, key);
+    }
+}
+
+int main()
+{
+    int arr[] = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};
+    int n = 10;
+
+    cout << "BINARY SEARCH" << endl;
+    cout << "Array: ";
+
+    for (int i = 0; i < n; i++)
+    {
+        cout << arr[i] << " ";
+    }
+
+    // Part (a)
+    cout << "\n\nPART (A): Search for key 23" << endl;
+
+    int comparisons23 = 0;
+
+    int result23 = iterativeSearch(arr, n, 23, comparisons23);
+
+    if (result23 != -1)
+    {
+        cout << "23 found at index " << result23 << endl;
+    }
+    else
+    {
+        cout << "23 not found" << endl;
+    }
+
+    // Part (b)
+    cout << "\nPART (B): Search for key 40" << endl;
+
+    int comparisons40 = 0;
+
+    int result40 = iterativeSearch(arr, n, 40, comparisons40);
+
+    if (result40 != -1)
+    {
+        cout << "40 found at index " << result40 << endl;
+    }
+    else
+    {
+        cout << "40 not found in the array" << endl;
+    }
+
+    // Part (c)
+    cout << "\nPART (C): Number of Comparisons" << endl;
+
+    cout << "Comparisons for key 23: "
+         << comparisons23 << endl;
+
+    cout << "Comparisons for key 40: "
+         << comparisons40 << endl;
+
+    // Part (d)
+    cout << "\nPART (D): Recurrence and Complexity" << endl;
+
+    cout << "\nRecurrence Relation:" << endl;
+    cout << "T(n) = T(n/2) + 1" << endl;
+
+    cout << "\nTime Complexity:" << endl;
+    cout << "Iterative Binary Search: O(log n)" << endl;
+    cout << "Recursive Binary Search: O(log n)" << endl;
+
+    cout << "\nSpace Complexity:" << endl;
+    cout << "Iterative Binary Search: O(1)" << endl;
+    cout << "Recursive Binary Search: O(log n)" << endl;
+
+    // Demonstration of recursive binary search
+    cout << "\nRecursive Binary Search:" << endl;
+
+    int recursiveResult = recursiveSearch(arr, 0, n - 1, 23);
+
+    if (recursiveResult != -1)
+    {
+        cout << "23 found at index "
+             << recursiveResult << endl;
+    }
+
+    return 0;
+}

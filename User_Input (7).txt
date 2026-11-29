@@ -1,0 +1,52 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Function to find all occurrences of pattern in text
+void naiveStringMatching(string text, string pattern)
+{
+    int n = text.length();
+    int m = pattern.length();
+    bool found = false;
+
+    // Slide the pattern over the text one position at a time
+    for (int i = 0; i <= n - m; i++)
+    {
+        int j;
+
+        // Compare pattern characters with text characters
+        for (j = 0; j < m; j++)
+        {
+            if (text[i + j] != pattern[j])
+                break;
+        }
+
+        // If all characters match, print the starting index
+        if (j == m)
+        {
+            cout << "Pattern found at index: " << i << endl;
+            found = true;
+        }
+    }
+
+    // Display message if pattern is not present
+    if (!found)
+        cout << "Pattern not found." << endl;
+}
+
+int main()
+{
+    string text, pattern;
+
+    // Take text and pattern from user
+    cout << "Enter the text: ";
+    getline(cin, text);
+
+    cout << "Enter the pattern: ";
+    getline(cin, pattern);
+
+    // Call the string matching function
+    naiveStringMatching(text, pattern);
+
+    return 0;
+}
